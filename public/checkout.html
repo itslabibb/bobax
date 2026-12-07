@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Checkout — Bib_Bux</title>
+  <link rel="icon" href="assets/robuks.png">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script type="module" src="app.js?v=2"></script>
+</head>
+<body class="checkout-page">
+  <a class="skip" href="#main-content">Langsung ke checkout</a>
+  <div class="announcement"><span></span> Cukup username Roblox. Tanpa password.</div>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="brand" href="./"><img src="assets/robuks.png" alt="" width="34" height="37"> Bib<span>_</span>Bux<span>.</span></a>
+      <nav aria-label="Navigasi utama"><a href="./">Beranda</a><a href="./#products">Paket Robux</a><a href="./#how-it-works">Cara Beli</a><a href="./#faq">FAQ</a></nav>
+      <a class="button secondary admin-link" href="./#kontak">Chat Admin</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell checkout-main">
+    <p class="breadcrumb"><a href="./#products">Paket Robux</a><span aria-hidden="true">/</span> Checkout</p>
+    <h1>Robux-mu, sebentar lagi<span>.</span></h1>
+    <p class="intro">Isi akun tujuan, cek total, lalu lanjut ke WhatsApp admin.</p>
+    <section id="missing-package" class="panel missing" hidden><h2>Paket tidak ditemukan</h2><p>Pilih paket Robux dari katalog untuk melanjutkan.</p><a class="button primary" href="./#products">Lihat Paket</a></section>
+    <noscript><p>Aktifkan JavaScript untuk mengisi pesanan.</p></noscript>
+    <form id="order-form" class="checkout-grid" hidden>
+      <div class="panel checkout-form">
+        <fieldset class="form-section">
+          <legend>Metode pengiriman</legend>
+          <div class="methods">
+            <label><input type="radio" name="method" value="username" checked><span>Via Username</span></label>
+            <label><input type="radio" name="method" value="gamepass"><span>Via Gamepass</span></label>
+          </div>
+          <p class="hint" id="method-hint"></p>
+        </fieldset>
+        <div class="form-section">
+          <h2>Akun Roblox</h2>
+          <label class="field-label" for="username">Username Roblox</label>
+          <div class="username-field"><span aria-hidden="true">@</span><input id="username" class="field-input" type="text" required maxlength="20" placeholder="UsernameKamu" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="username-hint username-error"></div>
+          <p class="hint" id="username-hint">Pakai username akun, bukan display name.</p>
+          <p class="error" id="username-error" aria-live="polite" hidden></p>
+          <div id="gamepass-field" hidden>
+            <label class="field-label" for="gamepass-input">Link atau ID Gamepass <span>(opsional)</span></label>
+            <input id="gamepass-input" class="field-input" type="text" maxlength="300" placeholder="Contoh 123456789" autocomplete="off" spellcheck="false" aria-describedby="gamepass-error" disabled>
+            <p class="error" id="gamepass-error" aria-live="polite" hidden></p>
+          </div>
+        </div>
+        <div class="form-section" id="custom-field" hidden>
+          <h2>Jumlah Robux</h2>
+          <label class="field-label" for="custom-amount">Nominal custom</label>
+          <input class="field-input" id="custom-amount" type="number" inputmode="numeric" disabled aria-describedby="custom-hint">
+          <p class="hint" id="custom-hint"></p>
+        </div>
+        <div class="form-section">
+          <label class="field-label" for="notes">Catatan <span>(opsional)</span></label>
+          <textarea class="field-input" id="notes" maxlength="300" rows="3" placeholder="Tulis catatan pesananmu"></textarea>
+        </div>
+      </div>
+      <aside class="panel summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Ringkasan pesanan</h2>
+        <div class="summary-product"><img src="assets/robuks.png" width="56" height="60" alt=""><div><strong id="selected-amount"></strong><small id="summary-package"></small></div></div>
+        <dl class="summary-values" aria-live="polite">
+          <div><dt>Tarif</dt><dd id="selected-rate"></dd></div>
+          <div><dt>Metode</dt><dd id="selected-method"></dd></div>
+          <div class="summary-total"><dt>Total pesanan</dt><dd id="selected-price"></dd></div>
+        </dl>
+        <button type="submit" class="button primary order-button">Pesan via WhatsApp</button>
+        <p class="hint">Detail pesanan langsung terbuka sebagai draf chat. Tekan Kirim di WhatsApp untuk menghubungi admin.</p>
+        <a class="change-package" href="./#products">Ganti Paket</a>
+      </aside>
+    </form>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><p>Bib_Bux · Toko independen, tidak berafiliasi dengan Roblox.</p><a class="admin-link" href="./#kontak">WhatsApp</a></div></footer>
+</body>
+</html>
+
