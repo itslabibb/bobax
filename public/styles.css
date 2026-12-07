@@ -80,6 +80,14 @@ button, input, textarea { font: inherit; }
 .section-head, .catalog-tools { display: flex; align-items: end; justify-content: space-between; gap: .9rem; }
 .section-head p, .intro { color: var(--muted); margin-top: .55rem; }
 .section-note { color: var(--blue); font-size: .87rem; font-weight: 650; background: var(--surface); padding: .4rem .65rem; border: 1px solid var(--line); border-radius: .55rem; }
+.stock-panel { margin-top: 1.05rem; padding: .92rem 1rem; background: var(--surface); border: 1px solid #d9e7fa; border-radius: .9rem; }
+.stock-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2rem .8rem; }
+.stock-heading h3 { font-size: 1.13rem; }
+.stock-heading p, .stock-note { color: var(--muted); font-size: .86rem; }
+.stock-values { display: flex; flex-wrap: wrap; gap: .35rem 2.2rem; margin-top: .55rem; }
+.stock-values dt { color: var(--muted); font-size: .88rem; }
+.stock-values dd { color: var(--blue); font-weight: 800; font-size: clamp(1.1rem, 3vw, 1.4rem); font-variant-numeric: tabular-nums; }
+.stock-note { margin-top: .45rem; }
 .catalog-tools { align-items: center; margin-block: 1.2rem .9rem; }
 .filters { display: flex; flex-wrap: wrap; gap: .35rem; }
 .filter { padding: .42rem .68rem; min-height: 2.6rem; color: var(--muted); background: white; border: 1px solid var(--line); border-radius: .62rem; font-weight: 650; font-size: .89rem; cursor: pointer; }

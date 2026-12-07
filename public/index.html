@@ -7,8 +7,8 @@
   <meta name="description" content="Pilih paket Robux, isi username Roblox, dan pesan lewat WhatsApp di Bib_Bux.">
   <title>Bib_Bux — Top Up Robux</title>
   <link rel="icon" href="assets/robuks.png">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script type="module" src="app.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script type="module" src="app.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#products">Langsung ke paket</a>
@@ -54,6 +54,17 @@
         <div><h2 id="product-title">Pilih Robux-mu<span>.</span></h2><p>Harga Via Username <strong data-username-rate>Rp15.000</strong> per 100 Robux.</p></div>
         <span class="section-note">Via Username dan Gamepass</span>
       </div>
+      <aside class="stock-panel" aria-labelledby="stock-title">
+        <div class="stock-heading">
+          <h3 id="stock-title">Stok Robux</h3>
+          <p id="stock-status" aria-live="polite">Memuat data stok…</p>
+        </div>
+        <dl id="stock-values" class="stock-values" hidden>
+          <div><dt>Saldo tersedia</dt><dd id="stock-available"></dd></div>
+          <div><dt>Perkiraan via Username</dt><dd id="stock-transfer"></dd></div>
+        </dl>
+        <p id="stock-note" class="stock-note" hidden>Perkiraan via Username mengikuti saldo dan sisa limit bulanan tiap akun. Admin mengonfirmasi jumlah yang bisa dikirim.</p>
+      </aside>
       <div class="catalog-tools">
         <div class="filters" role="group" aria-label="Filter paket">
           <button class="filter is-active" data-filter="all" aria-pressed="true" type="button">Semua paket</button>

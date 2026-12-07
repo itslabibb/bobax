@@ -9,9 +9,75 @@ for (const link of document.querySelectorAll('.admin-link')) {
 }
 
 const catalog = byId('package-list');
-if (catalog) setupCatalog(catalog);
+if (catalog) {
+  setupCatalog(catalog);
+  void startStockUpdates();
+}
 const checkout = byId('order-form');
 if (checkout) setupCheckout(checkout);
+
+async function startStockUpdates() {
+  let onlineSource = null;
+  if (!['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
+    try {
+      const response = await fetch('./stock-source.json');
+      if (response.ok && (await response.json()).online === true) onlineSource = './stock-online.json';
+    } catch {
+      // A static deployment can still show its bundled snapshot.
+    }
+  }
+  await loadStock(onlineSource);
+  window.setInterval(() => void loadStock(onlineSource), onlineSource ? 300_000 : 60_000);
+}
+
+async function readStockSnapshot(onlineSource) {
+  if (onlineSource) {
+    try {
+      const response = await fetch(onlineSource, {
+        cache: 'no-store',
+        credentials: 'omit',
+        signal: AbortSignal.timeout(7000),
+      });
+      if (response.ok) return await response.json();
+    } catch {
+      // Show the date of the last bundled snapshot if live stock is unavailable.
+    }
+  }
+  const response = await fetch('./stock.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error('Stok tidak dapat dimuat');
+  return response.json();
+}
+
+async function loadStock(onlineSource) {
+  const status = byId('stock-status');
+  try {
+    const { available, transferEstimate, checkedAt } = await readStockSnapshot(onlineSource);
+    const checked = Date.parse(checkedAt);
+    if (!Number.isSafeInteger(available) || available < 0 || !Number.isFinite(checked) ||
+        (transferEstimate !== null && (!Number.isSafeInteger(transferEstimate) ||
+          transferEstimate < 0 || transferEstimate > available))) {
+      throw new Error('Data stok tidak valid');
+    }
+    const timestamp = new Intl.DateTimeFormat('id-ID', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      timeZone: 'Asia/Jakarta',
+    }).format(checked);
+    const old = Date.now() - checked > 60 * 60 * 1000;
+    const label = old ? 'Data terakhir' : 'Dicek';
+    status.textContent = `${label} ${timestamp} WIB`;
+    byId('stock-available').textContent = `${formatAmount(available)} Robux`;
+    byId('stock-transfer').textContent = transferEstimate === null
+      ? 'Cek ke admin'
+      : `${formatAmount(transferEstimate)} Robux`;
+    byId('stock-values').hidden = false;
+    byId('stock-note').hidden = false;
+  } catch {
+    status.textContent = 'Stok belum tersedia. Konfirmasi ke admin lewat WhatsApp.';
+    byId('stock-values').hidden = true;
+    byId('stock-note').hidden = true;
+  }
+}
 
 function setupCatalog(container) {
   byId('discord-link').href = store.discord;
