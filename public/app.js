@@ -1,4 +1,6 @@
-import { store, formatAmount, formatPrice, priceFor, whatsappLink, normalizeGamepass, orderUrl } from './store.js?v=2';
+import { store, formatAmount, formatPrice, priceFor, whatsappLink, normalizeGamepass, orderUrl } from './store.js?v=5';
+import { setupCalculator, validAmount } from './calculator.js?v=5';
+import { setupProfile } from './profile.js?v=5';
 
 const byId = (id) => document.getElementById(id);
 const adminUrl = whatsappLink(`Halo ${store.name}, saya ingin bertanya tentang top up Robux.`);
@@ -8,15 +10,36 @@ for (const link of document.querySelectorAll('.admin-link')) {
   link.rel = 'noopener noreferrer';
 }
 
+const menu = document.querySelector('.menu');
+const nav = byId('site-nav');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', open);
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+
 const catalog = byId('package-list');
 if (catalog) {
   setupCatalog(catalog);
-  void startStockUpdates();
+  const refreshCalculator = setupCalculator(byId('calculator'));
+  void startStockUpdates(snapshot => {
+    displayStock(snapshot);
+    refreshCalculator(snapshot);
+  });
 }
 const checkout = byId('order-form');
 if (checkout) setupCheckout(checkout);
 
-async function startStockUpdates() {
+async function startStockUpdates(refresh) {
   let onlineSource = null;
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
     try {
@@ -26,8 +49,12 @@ async function startStockUpdates() {
       // A static deployment can still show its bundled snapshot.
     }
   }
-  await loadStock(onlineSource);
-  window.setInterval(() => void loadStock(onlineSource), onlineSource ? 300_000 : 60_000);
+  const load = async () => {
+    const snapshot = await loadStock(onlineSource);
+    refresh(snapshot);
+  };
+  await load();
+  window.setInterval(load, onlineSource ? 300_000 : 60_000);
 }
 
 async function readStockSnapshot(onlineSource) {
@@ -49,7 +76,6 @@ async function readStockSnapshot(onlineSource) {
 }
 
 async function loadStock(onlineSource) {
-  const status = byId('stock-status');
   try {
     const { available, transferEstimate, checkedAt } = await readStockSnapshot(onlineSource);
     const checked = Date.parse(checkedAt);
@@ -58,63 +84,82 @@ async function loadStock(onlineSource) {
           transferEstimate < 0 || transferEstimate > available))) {
       throw new Error('Data stok tidak valid');
     }
-    const timestamp = new Intl.DateTimeFormat('id-ID', {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-      timeZone: 'Asia/Jakarta',
-    }).format(checked);
-    const old = Date.now() - checked > 60 * 60 * 1000;
-    const label = old ? 'Data terakhir' : 'Dicek';
-    status.textContent = `${label} ${timestamp} WIB`;
-    byId('stock-available').textContent = `${formatAmount(available)} Robux`;
-    byId('stock-transfer').textContent = transferEstimate === null
-      ? 'Cek ke admin'
-      : `${formatAmount(transferEstimate)} Robux`;
-    byId('stock-values').hidden = false;
-    byId('stock-note').hidden = false;
+    return { available, transferEstimate, checked };
   } catch {
-    status.textContent = 'Stok belum tersedia. Konfirmasi ke admin lewat WhatsApp.';
-    byId('stock-values').hidden = true;
-    byId('stock-note').hidden = true;
+    return null;
   }
+}
+
+function displayStock(snapshot) {
+  const status = byId('stock-status');
+  const state = byId('stock-state');
+  byId('stock-values').hidden = !snapshot;
+  byId('stock-note').hidden = !snapshot;
+  if (!snapshot) {
+    status.textContent = 'Stok belum tersedia. Konfirmasi ke admin lewat WhatsApp.';
+    state.textContent = '';
+    return;
+  }
+  const { available, transferEstimate, checked } = snapshot;
+  const timestamp = new Intl.DateTimeFormat('id-ID', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Asia/Jakarta',
+  }).format(checked);
+  const age = Date.now() - checked;
+  const stale = age > 3600_000 || age < -60_000;
+  status.textContent = (stale ? 'Data terakhir ' : 'Dicek ') + timestamp + ' WIB';
+  state.textContent = stale ? 'Cek ke admin' : available < store.custom.min ? 'Habis' : 'Tersedia';
+  state.classList.toggle('available', !stale && available >= store.custom.min);
+  byId('stock-available').textContent = formatAmount(available) + ' Robux';
+  byId('stock-transfer').textContent = transferEstimate === null
+    ? 'Cek ke admin'
+    : formatAmount(transferEstimate) + ' Robux';
 }
 
 function setupCatalog(container) {
   byId('discord-link').href = store.discord;
   document.querySelector('[data-username-rate]').textContent = formatPrice(store.methods.username.per100);
+  document.querySelector('[data-gamepass-rate]').textContent = formatPrice(store.methods.gamepass.per100);
   const packages = [...store.packages, { amount: null, name: 'Nominal pilihanmu' }];
   const cards = packages.map(({ amount, name }, index) => {
     const isCustom = amount === null;
-    const price = priceFor(isCustom ? store.custom.min : amount, 'username');
+    const price = priceFor(amount ?? store.custom.min, 'username');
+    const passPrice = priceFor(amount ?? store.custom.min, 'gamepass');
     const card = document.createElement('article');
     const featured = amount === 500;
     card.className = featured ? 'product-card featured' : 'product-card';
     card.innerHTML = `
-      <div class="card-top"><span></span>${featured ? '<span class="featured-tag">Paket favorit</span>' : ''}</div>
+      <div class="card-top"><span></span>${featured ? '<span class="featured-tag">★</span>' : ''}</div>
       <div class="product-visual" aria-hidden="true">
         ${index > 0 && !isCustom ? '<img class="coin-back" src="assets/robuks.png" alt="" width="64" height="71">' : ''}
         <img src="assets/robuks.png" alt="" width="81" height="90">
         <span>${isCustom ? '+' : '✦'}</span>
       </div>
       <h3></h3>
-      <dl class="product-price"><dt></dt><dd></dd></dl>
+      <dl class="product-price">
+        <div><dt>Username</dt><dd></dd></div>
+        <div><dt>Gamepass</dt><dd></dd></div>
+      </dl>
       <a class="button ${featured ? 'primary' : 'secondary'}">Pilih Paket</a>`;
     const title = isCustom ? 'Custom Robux' : `${formatAmount(amount)} Robux`;
-    card.querySelector('.card-top span').textContent = isCustom ? 'NOMINAL FLEKSIBEL' : name.toUpperCase();
+    card.querySelector('.card-top span').textContent = isCustom
+      ? 'MULAI ' + formatAmount(store.custom.min) + ' ROBUX' : name.toUpperCase();
     card.querySelector('h3').textContent = title;
-    card.querySelector('dt').textContent = isCustom ? 'Mulai dari' : 'Harga Via Username';
-    card.querySelector('dd').textContent = formatPrice(price);
+    const [userPrice, gamePrice] = card.querySelectorAll('dd');
+    userPrice.textContent = formatPrice(price);
+    gamePrice.textContent = formatPrice(passPrice);
     const link = card.querySelector('a');
     link.href = `checkout.html?paket=${isCustom ? 'custom' : amount}`;
     link.setAttribute('aria-label', `Pilih ${title}`);
     container.append(card);
-    return { card, group: isCustom || price >= 100000 ? 'large' : 'small' };
+    return { card, group: isCustom ? 'both' : Math.min(price, passPrice) >= 100000 ? 'large' : 'small' };
   });
 
   function selectFilter(filter) {
     let count = 0;
     for (const { card, group } of cards) {
-      card.hidden = filter !== 'all' && filter !== group;
+      card.hidden = filter !== 'all' && group !== 'both' && filter !== group;
       if (!card.hidden) count++;
     }
     for (const button of document.querySelectorAll('.filter')) {
@@ -139,7 +184,8 @@ function showError(input, errorId, message = '') {
 }
 
 function setupCheckout(form) {
-  const selected = new URLSearchParams(window.location.search).get('paket');
+  const params = new URLSearchParams(window.location.search);
+  const selected = params.get('paket');
   const custom = selected === 'custom';
   const pack = store.packages.find(({ amount }) => String(amount) === selected);
   if (!pack && !custom) {
@@ -150,6 +196,13 @@ function setupCheckout(form) {
   const quantity = byId('custom-amount');
   const username = byId('username');
   const gamepass = byId('gamepass-input');
+  const recipient = setupProfile(username);
+  const method = params.get('metode');
+  form.elements.method.value = method === 'gamepass' ? 'gamepass' : 'username';
+  for (const [key, settings] of Object.entries(store.methods)) {
+    byId('rate-' + key).textContent = formatPrice(settings.per100) + ' / 100';
+  }
+  let snapshot = null;
   const getAmount = () => custom ? quantity.valueAsNumber : pack.amount;
   const getMethod = () => form.elements.method.value;
   if (custom) {
@@ -157,7 +210,8 @@ function setupCheckout(form) {
     quantity.min = String(min);
     quantity.max = String(max);
     quantity.step = String(step);
-    quantity.value = String(min);
+    const initial = Number(params.get('jumlah'));
+    quantity.value = String(validAmount(initial) ? initial : min);
     quantity.disabled = false;
     quantity.required = true;
     byId('custom-field').hidden = false;
@@ -178,21 +232,25 @@ function setupCheckout(form) {
     byId('selected-rate').textContent = `${formatPrice(settings.per100)} / 100 Robux`;
     byId('selected-method').textContent = settings.name;
     byId('selected-price').textContent = valid ? formatPrice(priceFor(amount, method)) : '—';
+    byId('mobile-price').textContent = byId('selected-price').textContent;
+    const warning = form.querySelector('.stock-warning');
+    const limit = method === 'username' ? snapshot?.transferEstimate ?? snapshot?.available : snapshot?.available;
+    warning.hidden = !(valid && amount > limit);
+    warning.textContent = warning.hidden ? '' : 'Jumlah melebihi estimasi stok terakhir. Cek ketersediaan dengan admin.';
   }
 
+  void startStockUpdates(data => {
+    snapshot = data;
+    updateSummary();
+  });
   form.addEventListener('change', updateSummary);
   quantity.addEventListener('input', updateSummary);
-  username.addEventListener('input', () => showError(username, 'username-error'));
   gamepass.addEventListener('input', () => showError(gamepass, 'gamepass-error'));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const cleanUsername = username.value.trim();
-    if (cleanUsername.length > 20 || !/^[a-z0-9]+(?:_[a-z0-9]+)?$/i.test(cleanUsername)) {
-      showError(username, 'username-error', 'Masukkan username Roblox yang benar, tanpa spasi atau @.');
-      username.focus();
-      return;
-    }
+    const account = recipient();
+    if (!account) return;
     const method = getMethod();
     const passId = method === 'gamepass' ? normalizeGamepass(gamepass.value.trim()) : '';
     if (passId === null) {
@@ -203,7 +261,8 @@ function setupCheckout(form) {
     window.location.assign(orderUrl({
       amount: getAmount(),
       method,
-      username: cleanUsername,
+      username: account.username,
+      userId: account.id,
       gamepass: passId,
       custom,
       notes: byId('notes').value.trim(),
@@ -212,4 +271,3 @@ function setupCheckout(form) {
   updateSummary();
   form.hidden = false;
 }
-

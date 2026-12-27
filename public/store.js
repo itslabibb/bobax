@@ -41,12 +41,13 @@ export function normalizeGamepass(value) {
   }
 }
 
-export function orderUrl({ amount, method, username, gamepass, custom, notes }) {
+export function orderUrl({ amount, method, username, userId, gamepass, custom, notes }) {
   const details = [
     ['Paket', `${formatAmount(amount)} Robux${custom ? ' (custom)' : ''}`],
     ['Metode', store.methods[method].name],
     ['Username Roblox', username],
   ];
+  if (userId) details.push(['ID Roblox', userId]);
   if (method === 'gamepass' && gamepass) details.push(['ID Gamepass', gamepass]);
   details.push(['Total', formatPrice(priceFor(amount, method))]);
   if (notes) details.push(['Catatan', notes]);

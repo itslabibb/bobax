@@ -7,17 +7,23 @@
   <meta name="description" content="Pilih paket Robux, isi username Roblox, dan pesan lewat WhatsApp di Bib_Bux.">
   <title>Bib_Bux — Top Up Robux</title>
   <link rel="icon" href="assets/robuks.png">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script type="module" src="app.js?v=4"></script>
+  <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script type="module" src="app.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#products">Langsung ke paket</a>
-  <div class="announcement"><span></span> Cukup username Roblox. Tanpa password.</div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="#atas"><img src="assets/robuks.png" alt="" width="34" height="37"> Bib<span>_</span>Bux<span>.</span></a>
-      <nav aria-label="Navigasi utama"><a href="#atas">Beranda</a><a href="#products">Paket Robux</a><a href="#how-it-works">Cara Beli</a><a href="#faq">FAQ</a></nav>
-      <a class="button secondary admin-link" href="#kontak">Chat Admin</a>
+      <a class="brand" href="#atas"><i aria-hidden="true"></i>Bib<span>_Bux</span></a>
+      <nav id="site-nav" aria-label="Navigasi utama">
+        <a href="#atas">Beranda</a>
+        <a href="#products">Paket Robux</a>
+        <a href="#how-it-works">Cara Beli</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="button secondary admin-link" href="#kontak"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9.5 9 10 10 0 0 1-4.3-1L3 21l1.3-4.7A9 9 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.7"/></svg> Chat Admin</a>
+      <button class="menu" type="button" aria-label="Menu navigasi" aria-expanded="false" aria-controls="site-nav"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </header>
 
@@ -25,46 +31,77 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-layout">
         <div class="hero-copy">
-          <p class="eyebrow pill">TOP UP ROBUX</p>
-          <h1 id="hero-title">Small top up.<br>Big <span>possibilities.</span></h1>
-          <p>Avatar impian, item incaran, dunia baru. Mulai keseruanmu dengan Robux. Cukup pakai <strong>username Roblox</strong> dan konfirmasi pesanan lewat WhatsApp.</p>
-          <div class="actions"><a class="button primary" href="#products">Pilih Paket Robux</a><a class="button secondary" href="#how-it-works">Cara Beli</a></div>
-          <div class="assurance"><i aria-hidden="true">✓</i> Tanpa password atau kode verifikasi akun</div>
+          <h1 id="hero-title">Top up Robux<br><span>sesuai budget.</span></h1>
+          <p>Bandingkan harga via Username dan Gamepass sebelum pesan.</p>
+          <div class="hero-art" aria-hidden="true">
+            <div class="halo"></div>
+            <i class="spark spark-one"></i><i class="spark spark-two"></i><i class="spark spark-three"></i>
+            <img class="floating coin-a" src="assets/robuks.png" alt="">
+            <img class="floating coin-b" src="assets/robuks.png" alt="">
+            <img class="hero-character" src="assets/bobax.png" alt="" width="478" height="674" fetchpriority="high">
+            <img class="floating coin-c" src="assets/robuks.png" alt="">
+          </div>
         </div>
-        <div class="hero-art">
-          <div class="orbits" aria-hidden="true"><span></span><span></span><span></span></div>
-          <strong class="art-word" aria-hidden="true">PLAY<br>MORE.</strong>
-          <span class="spark spark-one" aria-hidden="true">✦</span><span class="spark spark-two" aria-hidden="true">✦</span><span class="spark spark-three" aria-hidden="true">+</span>
-          <img class="hero-character" src="assets/bobax.png" alt="Karakter Roblox berkostum emas dan bertopi tinggi" width="478" height="674" fetchpriority="high">
-          <div class="float-card float-top" aria-hidden="true"><span class="small-tile">@</span><div><strong>Username aja.</strong><small>Isi akun tujuan di checkout</small></div></div>
-          <div class="float-card float-bottom" aria-hidden="true"><img src="assets/robuks.png" alt="" width="35" height="39"><div><small>Paket Robux</small><strong>Siap lanjut main.</strong></div></div>
-        </div>
+        <form id="calculator" class="calculator panel" aria-label="Kalkulator Robux">
+          <div class="modes" role="group" aria-label="Hitung berdasarkan">
+            <button type="button" data-mode="budget" aria-pressed="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 13-4v4m3 4V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2"/><path d="M21 11h-5a2.5 2.5 0 0 0 0 5h5z"/></svg> Budget</button>
+            <button type="button" data-mode="amount" aria-pressed="false"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="M9 9h6v6H9z"/></svg> Jumlah Robux</button>
+          </div>
+          <label for="calc-value" id="calc-label">Budget kamu</label>
+          <div class="calc-line">
+            <span id="calc-unit" aria-hidden="true">Rp</span>
+            <input id="calc-value" type="text" inputmode="numeric" value="100.000" autocomplete="off" aria-describedby="calc-error">
+            <label for="calc-value" aria-label="Ubah nominal"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></label>
+          </div>
+          <div class="presets" role="group" aria-label="Pilihan cepat">
+            <button type="button">25rb</button><button type="button">50rb</button>
+            <button type="button" aria-pressed="true">100rb</button><button type="button">150rb</button>
+          </div>
+          <p id="calc-error" class="error" role="alert" hidden></p>
+          <fieldset class="offers">
+            <legend>Pilih metode</legend>
+            <div class="offer-grid">
+              <label class="offer">
+                <span><input type="radio" name="delivery" value="username" checked>Username</span>
+                <strong><img src="assets/robuks.png" alt=""><span data-amount>—</span><span class="sr-only"> Robux</span></strong>
+                <span data-price>—</span>
+              </label>
+              <label class="offer">
+                <span><input type="radio" name="delivery" value="gamepass">Gamepass</span>
+                <strong><img src="assets/robuks.png" alt=""><span data-amount>—</span><span class="sr-only"> Robux</span></strong>
+                <span data-price>—</span>
+              </label>
+            </div>
+          </fieldset>
+          <p class="calc-hint"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></svg><span id="calc-hint"></span></p>
+          <span id="calc-result" class="sr-only" role="status"></span>
+          <button class="button primary" type="submit" disabled>Lanjut ke checkout <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <noscript>Aktifkan JavaScript untuk menghitung harga dan memesan.</noscript>
+        </form>
       </div>
     </section>
 
-    <div class="shell"><div class="benefits">
-      <div><i aria-hidden="true">@</i><span><strong>Username Roblox</strong><small>Tanpa akses ke akunmu</small></span></div>
-      <div><i aria-hidden="true">◇</i><span><strong>Paket fleksibel</strong><small>Mulai dari 100 Robux</small></span></div>
-      <div><i aria-hidden="true">✓</i><span><strong>Harga terlihat di awal</strong><small>Total muncul saat checkout</small></span></div>
-      <div><i aria-hidden="true">···</i><span><strong>Pesan lewat WhatsApp</strong><small>Konfirmasi langsung ke admin</small></span></div>
-    </div></div>
-
-    <section id="products" class="shell section" aria-labelledby="product-title">
-      <div class="section-head">
-        <div><h2 id="product-title">Pilih Robux-mu<span>.</span></h2><p>Harga Via Username <strong data-username-rate>Rp15.000</strong> per 100 Robux.</p></div>
-        <span class="section-note">Via Username dan Gamepass</span>
-      </div>
-      <aside class="stock-panel" aria-labelledby="stock-title">
+    <div class="stock-bar">
+      <aside class="shell stock-panel" aria-labelledby="stock-title">
         <div class="stock-heading">
-          <h3 id="stock-title">Stok Robux</h3>
-          <p id="stock-status" aria-live="polite">Memuat data stok…</p>
+          <div class="stock-icon"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div>
+          <div>
+            <h2 id="stock-title">Stok Robux <span id="stock-state"></span></h2>
+            <p id="stock-status" role="status">Memuat data stok…</p>
+          </div>
         </div>
         <dl id="stock-values" class="stock-values" hidden>
           <div><dt>Saldo tersedia</dt><dd id="stock-available"></dd></div>
-          <div><dt>Perkiraan via Username</dt><dd id="stock-transfer"></dd></div>
+          <div><dt>Estimasi via Username</dt><dd id="stock-transfer"></dd></div>
         </dl>
-        <p id="stock-note" class="stock-note" hidden>Perkiraan via Username mengikuti saldo dan sisa limit bulanan tiap akun. Admin mengonfirmasi jumlah yang bisa dikirim.</p>
+        <p id="stock-note" hidden>Limit transfer tiap akun berbeda. Konfirmasi stok ke admin sebelum bayar.</p>
       </aside>
+    </div>
+
+    <section id="products" class="shell section" aria-labelledby="product-title">
+      <div class="section-head">
+        <div><h2 id="product-title">Pilih paket <span>Robux.</span></h2><p>Setiap 100 Robux seharga <strong data-username-rate></strong> via Username atau <strong data-gamepass-rate></strong> via Gamepass.</p></div>
+      </div>
       <div class="catalog-tools">
         <div class="filters" role="group" aria-label="Filter paket">
           <button class="filter is-active" data-filter="all" aria-pressed="true" type="button">Semua paket</button>
@@ -79,19 +116,19 @@
 
     <section id="how-it-works" class="how">
       <div class="shell section">
-        <h2>Tiga langkah. Lanjut main<span>.</span></h2>
+        <h2>Cara <span>pesan.</span></h2>
         <div class="steps">
           <article><span>1</span><h3>Pilih paket</h3><p>Ambil paket yang tersedia atau tentukan sendiri jumlah Robux.</p></article>
-          <article><span>2</span><h3>Isi username</h3><p>Masukkan username akun tujuan dan periksa total di checkout.</p></article>
+          <article><span>2</span><h3>Isi username</h3><p>Cek avatar dan nama akun Roblox di checkout. Kamu hanya perlu username, tanpa kata sandi.</p></article>
           <article><span>3</span><h3>Kirim ke WhatsApp</h3><p>Ketuk Pesan via WhatsApp, lalu kirim pesan untuk konfirmasi stok, pembayaran, dan jadwal pengiriman.</p></article>
         </div>
       </div>
     </section>
 
     <section id="faq" class="shell section faq">
-      <div><h2>Masih penasaran<span>?</span></h2><p>Hubungi admin jika perlu bantuan memilih paket.</p><a class="button secondary admin-link" href="#kontak">Chat Admin</a></div>
+      <div><h2>Pertanyaan <span>umum.</span></h2><p>Hubungi admin jika perlu bantuan memilih paket.</p><a class="button secondary admin-link" href="#kontak">Chat Admin</a></div>
       <div class="questions">
-        <details open><summary>Username atau display name?</summary><p>Gunakan username unik yang terlihat dengan tanda @ di profil Roblox. Ketik tanpa tanda @ dan cek ejaannya.</p></details>
+        <details open><summary>Username atau display name?</summary><p>Gunakan username unik yang terlihat dengan tanda @ di profil Roblox. Cocokkan avatar dan nama akun sebelum mengirim pesanan.</p></details>
         <details><summary>Bagaimana cara membayar?</summary><p>Kirim detail pesanan ke WhatsApp, lalu tunggu admin mengonfirmasi stok, total, dan cara bayar.</p></details>
         <details><summary>Bagaimana cara pesan Via Gamepass?</summary><p>Pilih Via Gamepass di checkout. Jika sudah punya Gamepass, masukkan link atau ID-nya. Admin akan mengonfirmasi pengaturan harga dan jadwal pembelian.</p></details>
         <details><summary>Berapa lama proses pengiriman?</summary><p>Admin mengonfirmasi waktu pengiriman sesuai metode, ketersediaan, dan antrean. Untuk transfer ke username, cek notifikasi Roblox dan terima transfer bila diminta.</p></details>
@@ -101,10 +138,9 @@
 
   <footer id="kontak" class="site-footer">
     <div class="shell footer-inner">
-      <div><a class="brand" href="#atas"><img src="assets/robuks.png" alt="" width="31" height="34"> Bib<span>_</span>Bux<span>.</span></a><p>Toko independen. Tidak berafiliasi dengan Roblox.</p></div>
+      <div><a class="brand" href="#atas"><i aria-hidden="true"></i>Bib<span>_Bux</span></a><p>Toko independen. Tidak berafiliasi dengan Roblox.</p></div>
       <div><a class="admin-link" href="#kontak">WhatsApp</a><a id="discord-link" href="#kontak" target="_blank" rel="noopener noreferrer">Discord</a></div>
     </div>
   </footer>
 </body>
 </html>
-

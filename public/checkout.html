@@ -6,24 +6,30 @@
   <meta name="theme-color" content="#ffffff">
   <title>Checkout — Bib_Bux</title>
   <link rel="icon" href="assets/robuks.png">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script type="module" src="app.js?v=2"></script>
+  <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script type="module" src="app.js?v=5"></script>
 </head>
 <body class="checkout-page">
   <a class="skip" href="#main-content">Langsung ke checkout</a>
-  <div class="announcement"><span></span> Cukup username Roblox. Tanpa password.</div>
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="./"><img src="assets/robuks.png" alt="" width="34" height="37"> Bib<span>_</span>Bux<span>.</span></a>
-      <nav aria-label="Navigasi utama"><a href="./">Beranda</a><a href="./#products">Paket Robux</a><a href="./#how-it-works">Cara Beli</a><a href="./#faq">FAQ</a></nav>
-      <a class="button secondary admin-link" href="./#kontak">Chat Admin</a>
+      <a class="brand" href="./"><i aria-hidden="true"></i>Bib<span>_Bux</span></a>
+      <nav id="site-nav" aria-label="Navigasi utama">
+        <a href="./">Beranda</a>
+        <a href="./#products">Paket Robux</a>
+        <a href="./#how-it-works">Cara Beli</a>
+        <a href="./#faq">FAQ</a>
+      </nav>
+      <a class="button secondary admin-link" href="./#kontak"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9.5 9 10 10 0 0 1-4.3-1L3 21l1.3-4.7A9 9 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.7"/></svg> Chat Admin</a>
+      <button class="menu" type="button" aria-label="Menu navigasi" aria-expanded="false" aria-controls="site-nav"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </header>
 
   <main id="main-content" class="shell checkout-main">
     <p class="breadcrumb"><a href="./#products">Paket Robux</a><span aria-hidden="true">/</span> Checkout</p>
-    <h1>Robux-mu, sebentar lagi<span>.</span></h1>
-    <p class="intro">Isi akun tujuan, cek total, lalu lanjut ke WhatsApp admin.</p>
+    <h1>Cek <span>pesananmu.</span></h1>
+    <p class="intro">Cocokkan avatar dan username akun tujuan sebelum lanjut ke WhatsApp.</p>
     <section id="missing-package" class="panel missing" hidden><h2>Paket tidak ditemukan</h2><p>Pilih paket Robux dari katalog untuk melanjutkan.</p><a class="button primary" href="./#products">Lihat Paket</a></section>
     <noscript><p>Aktifkan JavaScript untuk mengisi pesanan.</p></noscript>
     <form id="order-form" class="checkout-grid" hidden>
@@ -31,17 +37,31 @@
         <fieldset class="form-section">
           <legend>Metode pengiriman</legend>
           <div class="methods">
-            <label><input type="radio" name="method" value="username" checked><span>Via Username</span></label>
-            <label><input type="radio" name="method" value="gamepass"><span>Via Gamepass</span></label>
+            <label><input type="radio" name="method" value="username" checked><span>Via Username<small id="rate-username"></small></span></label>
+            <label><input type="radio" name="method" value="gamepass"><span>Via Gamepass<small id="rate-gamepass"></small></span></label>
           </div>
           <p class="hint" id="method-hint"></p>
         </fieldset>
         <div class="form-section">
-          <h2>Akun Roblox</h2>
-          <label class="field-label" for="username">Username Roblox</label>
-          <div class="username-field"><span aria-hidden="true">@</span><input id="username" class="field-input" type="text" required maxlength="20" placeholder="UsernameKamu" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="username-hint username-error"></div>
-          <p class="hint" id="username-hint">Pakai username akun, bukan display name.</p>
-          <p class="error" id="username-error" aria-live="polite" hidden></p>
+          <label class="field-label account-label" for="username">Username Roblox</label>
+          <div class="account-search">
+            <div class="username-field">
+              <span aria-hidden="true">@</span>
+              <input id="username" class="field-input" type="text" required maxlength="21" placeholder="UsernameKamu" autocomplete="off" spellcheck="false" autocapitalize="none" aria-describedby="username-hint username-error">
+            </div>
+            <button class="button secondary" id="lookup" type="button">Cek akun</button>
+          </div>
+          <p class="hint" id="username-hint"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg> Cukup username, tanpa kata sandi.</p>
+          <p class="error" id="username-error" role="alert" hidden></p>
+          <div id="profile" class="profile" hidden>
+            <div class="avatar"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><img id="avatar" alt="" width="80" height="80" referrerpolicy="no-referrer" hidden></div>
+            <div class="profile-details">
+              <strong id="profile-name"></strong>
+              <a id="profile-link" target="_blank" rel="noopener noreferrer" hidden><span></span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 19 5M8 5h11v11"/></svg></a>
+              <small id="avatar-status"></small>
+            </div>
+          </div>
+          <p id="lookup-status" class="sr-only" role="status"></p>
           <div id="gamepass-field" hidden>
             <label class="field-label" for="gamepass-input">Link atau ID Gamepass <span>(opsional)</span></label>
             <input id="gamepass-input" class="field-input" type="text" maxlength="300" placeholder="Contoh 123456789" autocomplete="off" spellcheck="false" aria-describedby="gamepass-error" disabled>
@@ -49,8 +69,7 @@
           </div>
         </div>
         <div class="form-section" id="custom-field" hidden>
-          <h2>Jumlah Robux</h2>
-          <label class="field-label" for="custom-amount">Nominal custom</label>
+          <label class="field-label" for="custom-amount">Jumlah Robux</label>
           <input class="field-input" id="custom-amount" type="number" inputmode="numeric" disabled aria-describedby="custom-hint">
           <p class="hint" id="custom-hint"></p>
         </div>
@@ -67,8 +86,12 @@
           <div><dt>Metode</dt><dd id="selected-method"></dd></div>
           <div class="summary-total"><dt>Total pesanan</dt><dd id="selected-price"></dd></div>
         </dl>
-        <button type="submit" class="button primary order-button">Pesan via WhatsApp</button>
-        <p class="hint">Detail pesanan langsung terbuka sebagai draf chat. Tekan Kirim di WhatsApp untuk menghubungi admin.</p>
+        <p class="stock-warning" role="status" hidden></p>
+        <div class="checkout-action">
+          <div class="mobile-total">Total<strong id="mobile-price"></strong></div>
+          <button type="submit" class="button primary order-button"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9.5 9 10 10 0 0 1-4.3-1L3 21l1.3-4.7A9 9 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.7"/></svg> Pesan via WhatsApp</button>
+        </div>
+        <p class="hint">WhatsApp akan membuka draf pesanan. Tekan Kirim untuk menghubungi admin.</p>
         <a class="change-package" href="./#products">Ganti Paket</a>
       </aside>
     </form>
@@ -76,4 +99,3 @@
   <footer class="site-footer"><div class="shell footer-inner"><p>Bib_Bux · Toko independen, tidak berafiliasi dengan Roblox.</p><a class="admin-link" href="./#kontak">WhatsApp</a></div></footer>
 </body>
 </html>
-

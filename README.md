@@ -1,6 +1,6 @@
 # Bib_Bux
 
-Versi etalase statis dengan tema putih dan biru dari desain Bib_Bux. Pelanggan memilih paket, mengisi username dan metode, lalu membuka draf pesanan langsung di WhatsApp admin.
+Etalase Bib_Bux menampilkan kalkulator budget, pilihan paket, dan estimasi stok. Pelanggan bisa membandingkan harga kedua metode lalu mengecek avatar dari username Roblox saat checkout.
 
 | Metode | 100 Robux | 500 Robux | 1.000 Robux |
 | --- | ---: | ---: | ---: |
@@ -13,13 +13,19 @@ Pembayaran dan pengiriman dikonfirmasi lewat chat. Versi ini tidak membuat invoi
 
 ## Jalankan lokal
 
-Dari folder proyek, jalankan:
+Gunakan Node.js 20.12 atau lebih baru. Jalankan perintah ini dari folder proyek.
 
 ```sh
-python -m http.server 4321 --bind 127.0.0.1 --directory public
+node dev.mjs
 ```
 
-Buka <http://127.0.0.1:4321/>. Halaman menggunakan modul JavaScript, jadi buka melalui server lokal.
+Buka <http://127.0.0.1:4321/>. Server lokal menyajikan folder `public` dan endpoint `/api/roblox` tanpa instalasi paket. Tekan Ctrl+C untuk berhenti. Server berkas statis saja tidak menjalankan pencarian Roblox.
+
+## Cek akun Roblox
+
+Masukkan username di checkout. Setelah jeda singkat atau saat tombol **Cek akun** ditekan, situs memanggil `api/roblox.mjs`. Fungsi ini memakai [pencarian username Roblox](https://create.roblox.com/docs/cloud/reference/features/users) dan [thumbnail avatar](https://create.roblox.com/docs/cloud/reference/features/thumbnails). Hanya username yang dipakai untuk mencari akun. Tidak perlu login, cookie Roblox, atau kunci API.
+
+Pelanggan bisa mencocokkan avatar, nama tampilan, dan tautan profil. Jika akun ditemukan, draf WhatsApp memuat username dan ID Roblox. Jika avatar belum tersedia, pelanggan tetap bisa memeriksa profil. Username yang tidak ditemukan harus diperbaiki. Jika layanan tidak bisa dihubungi, pelanggan bisa mencoba lagi atau melanjutkan dengan konfirmasi manual tanpa ID.
 
 ## Stok Robux
 
@@ -45,5 +51,8 @@ Program hanya mengirim total saldo, estimasi Via Username, dan waktu cek. Data y
 
 1. Unggah isi folder proyek ke repo GitHub.
 2. Impor repo di Vercel dan pilih folder yang berisi `vercel.json` sebagai Root Directory.
-3. Gunakan preset **Other** jika diminta. Proyek ini menyajikan folder `public` tanpa build.
+3. Gunakan preset **Other** jika diminta. Vercel menyajikan folder `public` tanpa build dan menjalankan [fungsi Node.js](https://vercel.com/docs/functions/runtimes/node-js) di folder `api`. Sertakan kedua folder saat deploy.
+4. Uji `/api/roblox?username=Roblox` dan halaman checkout setelah deploy.
+
+Font Plus Jakarta Sans disertakan dengan [lisensi OFL](public/assets/plus-jakarta-sans-license.txt).
 
