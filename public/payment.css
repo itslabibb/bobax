@@ -1,0 +1,160 @@
+.payment-page { padding-bottom: 0; }
+.payment-page .checkout-main { max-width: 62rem; }
+.pay-heading, .invoice-code, .amount-bar, .amount-line, .proof-row, .invoice-code h2, .payment-tip, .pay-timer div {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.pay-heading, .invoice-code, .amount-bar { justify-content: space-between; }
+.pay-heading { align-items: flex-end; margin-bottom: 1.65rem; }
+.pay-heading h1 { font-size: clamp(2rem, 4vw, 2.95rem); }
+.pay-heading .button { font-size: .83rem; }
+.payment-grid { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.08fr); align-items: start; gap: 1.4rem; }
+.payment-grid .panel { padding: clamp(1.15rem, 2.1vw, 1.8rem); }
+.payment-card.panel { text-align: center; padding: 0; overflow: hidden; }
+.payment-card h2, .invoice-column h2 { font-size: 1.2rem; font-weight: 800; letter-spacing: -.035em; }
+.amount-bar {
+  background: radial-gradient(ellipse at 100% 90%,#3896ff 0%,transparent 60%), linear-gradient(130deg,#1349d8,#1469ee);
+  color: #fff;
+  padding: 1.45rem 1.6rem;
+  text-align: left;
+}
+.amount-bar h2, .pay-timer > span { font-size: .82rem; font-weight: 600; letter-spacing: 0; }
+.amount-line { gap: .3rem; }
+#pay-total { font-size: clamp(1.45rem,2.45vw,2.02rem); letter-spacing: -.045em; font-weight: 800; }
+.amount-line button, .invoice-code button, #remove-proof {
+  display: grid; place-items: center; width: 2.5rem; height: 2.65rem; border-radius: .75rem; flex: none;
+}
+.amount-line button:hover { background: #ffffff26; }
+.amount-line button:focus-visible { outline-color: white; }
+.amount-line svg, .invoice-code button svg { width: 1.05rem; }
+.pay-timer { text-align: center; }
+.pay-timer div {
+  justify-content: center;
+  gap: .4rem;
+  margin-top: .25rem;
+  padding: .23rem .8rem;
+  background: white;
+  border-radius: .8rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #124cbf;
+}
+.ending .pay-timer div { background: #fff2d9; color: #9a4100; }
+#pay-active, #pay-expired { padding: 1.4rem 1.35rem 1.2rem; }
+#pay-active p, #pay-expired p, .confirm-payment p, .payment-tip { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+#pay-active strong, #pay-expired strong { color: var(--ink); }
+#expand-qr {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 18.6rem);
+  aspect-ratio: 1;
+  margin: 1rem auto;
+  background: white;
+  border: 1px solid #d8e6fa;
+  border-radius: 1.15rem;
+  cursor: zoom-in;
+}
+/* Frame the original DANA poster's QR and its white margin without resampling the file. */
+#qr-image {
+  position: absolute; width: 168%; max-width: none; left: -34%; top: -73%;
+  clip-path: inset(34% 25% 30% 25%);
+}
+#expand-qr span {
+  position: absolute; bottom: 0; right: 0; display: grid; place-items: center;
+  width: 1.75rem; height: 1.75rem; border-top-left-radius: .65rem; color: var(--blue); background: var(--surface);
+}
+#expand-qr svg { width: 1.12rem; }
+#pay-active .scan-note { max-width: 21rem; margin: 0 auto .95rem; font-size: .86rem; }
+#pay-active .error { color: #a22e26; }
+#download-qr { font-size: .87rem; min-width: 70%; }
+#payment-deadline { border-top: 1px dashed #d5e3f5; padding: .95rem .55rem; color: var(--muted); background: #f8fbff; font-size: .8rem; }
+#pay-expired { display: grid; gap: 1rem; justify-items: center; padding-block: 2.5rem; }
+#pay-expired > svg { width: 3.75rem; height: 3.75rem; padding: .9rem; border-radius: 50%; color: #9b5805; background: #fff5e3; }
+#poster { padding: 0; background: white; width: min(96vw,60vh,42rem); border: 0; border-radius: 1rem; }
+#poster::backdrop { background: #051739ac; }
+#poster img { width: 100%; display: block; }
+#poster form { position: absolute; top: .6rem; right: .6rem; }
+#poster button { width: 2.8rem; padding: 0; box-shadow: var(--shadow); }
+.invoice-column { min-width: 0; display: grid; gap: 1.2rem; }
+.invoice-code { padding-bottom: 1rem; margin-bottom: .8rem; border-bottom: 1px dashed #c5d7ef; }
+.invoice-code h2 svg, .invoice-code button, #remove-proof { color: var(--blue); }
+.invoice-code h2 svg { width: 1.3rem; height: 1.3rem; }
+#invoice-id { display: block; font-size: .85rem; letter-spacing: .035em; margin-top: .28rem; color: #215cc5; font-weight: 700; overflow-wrap: anywhere; }
+.invoice-code button, #remove-proof { background: var(--surface); }
+#invoice-details > div { display: flex; justify-content: space-between; gap: 1rem; padding: .32rem 0; font-size: .875rem; }
+#invoice-details dt { color: var(--muted); flex: none; }
+#invoice-details dd { font-weight: 700; text-align: right; overflow-wrap: anywhere; white-space: pre-wrap; }
+.confirm-payment h2 { margin-bottom: .45rem; }
+.confirm-payment p { font-size: .855rem; }
+#whatsapp-order { margin-top: 1.15rem; width: 100%; min-height: 3.25rem; }
+#whatsapp-order svg:last-child { width: 1.15rem; }
+.proof-picker, .draft summary { color: #1255ce; font-weight: 700; font-size: .86rem; }
+.proof-picker { position: relative; display: flex; gap: .55rem; justify-content: center; align-items: center; min-height: 2.85rem; margin-top: .48rem; border: 1px dashed #accaf4; background: var(--surface); border-radius: .8rem; cursor: pointer; }
+.proof-picker:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.proof-picker:hover { border-color: var(--blue); }
+#proof-option p { font-size: .78rem; margin-top: .52rem; }
+#proof-error { color: #a82a2a; }
+.proof-row { margin: .95rem 0 .3rem; font-size: .81rem; font-weight: 700; }
+.proof-row span { flex: 1; overflow-wrap: anywhere; }
+#proof-preview { object-fit: contain; width: 4.3rem; height: 4.3rem; border: 1px solid var(--line); border-radius: .62rem; }
+#proof-selection .button { font-size: .85rem; margin-top: .5rem; width: 100%; }
+.draft { border: 0; border-radius: 0; padding: .9rem 0 0; margin-top: .95rem; border-top: 1px solid var(--line); }
+.draft summary { font-size: .82rem; }
+#draft-text { margin: .75rem 0; font-size: .81rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#copy-draft { font-size: .82rem; }
+.payment-tip { align-items: flex-start; margin-top: 1.25rem; font-size: .8rem; }
+.payment-tip svg { color: var(--blue); }
+#copy-status:not(:empty) {
+  position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 10; width: max-content; max-width: 90%;
+  background: var(--ink); color: white; font-size: .85rem; padding: .7rem 1rem; border-radius: .9rem; box-shadow: var(--shadow);
+}
+@media (max-width: 920px) {
+  .amount-bar { padding: 1.2rem 1rem; }
+  .pay-timer div { padding-inline: .6rem; font-size: 1.12rem; }
+  .payment-grid { gap: 1rem; }
+}
+@media (max-width: 760px) {
+  .payment-page .checkout-main { max-width: 32rem; }
+  .pay-heading { margin-bottom: 1.2rem; align-items: center; }
+  .pay-heading .breadcrumb { margin-bottom: .35rem; font-size: .8rem; }
+  .pay-heading h1 { font-size: clamp(1.4rem,6.3vw,2rem); }
+  .pay-heading button span { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; }
+  .pay-heading .button { width: 2.8rem; align-self: flex-end; }
+  .payment-grid { grid-template-columns: minmax(0,1fr); }
+  #pay-active { padding: 1.1rem 1rem 1rem; }
+  #expand-qr { width: min(100%,16rem); margin-block: .7rem; }
+  .invoice-column { gap: 1rem; }
+  #invoice-details > div { font-size: .83rem; }
+  #invoice-id { font-size: .78rem; letter-spacing: .01em; }
+}
+@media (max-width: 375px) {
+  .amount-bar { gap: .15rem; padding-inline: .8rem; }
+  .amount-bar h2, .pay-timer > span { font-size: .74rem; }
+  #pay-total { font-size: 1.22rem; }
+  .amount-line { gap: 0; }
+  .amount-line button { width: 1.8rem; }
+  .pay-timer div { font-size: 1rem; }
+  .pay-timer svg { display: none; }
+  #whatsapp-order { font-size: .82rem; padding-inline: .5rem; }
+  #invoice-id { font-size: .72rem; }
+  #payment-deadline { font-size: .73rem; }
+}
+@media print {
+  @page { margin: 16mm; }
+  .site-header, .site-footer, .breadcrumb, .pay-heading button, .pay-timer, .payment-tip,
+  .payment-card button, #pay-active, #pay-expired, .invoice-code button, .confirm-payment,
+  #copy-status, #poster, .skip { display: none !important; }
+  .payment-page { background: white; display: block; min-height: 0; }
+  .payment-page .checkout-main { padding: 0; max-width: none; width: 100%; }
+  .pay-heading::before { content: "Bib_Bux"; font-size: 1.45rem; font-weight: 800; }
+  .pay-heading h1 { font-size: 1.5rem; }
+  .payment-grid { display: flex; flex-direction: column-reverse; }
+  .payment-grid > * { width: 100%; }
+  .amount-bar { color: var(--ink); background: white; padding-block: .6rem; }
+  #payment-deadline { text-align: left; padding-inline: 1.6rem; }
+  .payment-grid .panel { box-shadow: none; }
+  .payment-grid::before { content: "Pembayaran QRIS • Bib Store. Invoice ini bukan bukti pembayaran. Admin memeriksa transaksi secara manual."; font-size: 10pt; }
+}

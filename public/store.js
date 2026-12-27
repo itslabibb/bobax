@@ -1,6 +1,8 @@
 // Ubah harga, paket, atau kontak toko di sini.
 export const store = {
   name: 'Bib_Bux',
+  invoiceMinutes: 15,
+  qrisMax: 10_000_000,
   whatsapp: '6281934170566',
   discord: 'https://discord.gg/uuMpxmRDmr',
   custom: { min: 100, max: 100000, step: 100 },
@@ -41,21 +43,34 @@ export function normalizeGamepass(value) {
   }
 }
 
-export function orderUrl({ amount, method, username, userId, gamepass, custom, notes }) {
+export function orderMessage({ amount, method, username, userId, gamepass, custom, notes, id, createdAt, total, rate }) {
   const details = [
+    ...(id ? [['Invoice', id], ['Dibuat', invoiceTime(createdAt)]] : []),
     ['Paket', `${formatAmount(amount)} Robux${custom ? ' (custom)' : ''}`],
     ['Metode', store.methods[method].name],
     ['Username Roblox', username],
   ];
   if (userId) details.push(['ID Roblox', userId]);
   if (method === 'gamepass' && gamepass) details.push(['ID Gamepass', gamepass]);
-  details.push(['Total', formatPrice(priceFor(amount, method))]);
+  if (id) details.push(['Tarif', formatPrice(rate) + ' / 100 Robux'], ['Pembayaran', 'QRIS · Bib Store']);
+  details.push(['Total', formatPrice(id ? total : priceFor(amount, method))]);
   if (notes) details.push(['Catatan', notes]);
-  return whatsappLink([
-    `Halo ${store.name}, saya mau pesan Robux.`,
+  return [
+    id ? '*Konfirmasi pembayaran ' + store.name + '*' : `Halo ${store.name}, saya mau pesan Robux.`,
     '',
     ...details.map(([label, value]) => `${label}: ${value}`),
     '',
-    'Mohon konfirmasi stok dan cara pembayarannya. Terima kasih!',
-  ].join('\n'));
+    id ? 'Saya sudah bayar via QRIS. Mohon cocokkan bukti pembayaran dengan transaksi masuk. Terima kasih!'
+      : 'Mohon konfirmasi stok dan cara pembayarannya. Terima kasih!',
+  ].join('\n');
+}
+
+export const orderUrl = order => whatsappLink(orderMessage(order));
+export const invoiceTime = time => new Intl.DateTimeFormat('id-ID', {
+  dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Jakarta',
+}).format(time) + ' WIB';
+
+export function validAmount(value) {
+  const { min, max, step } = store.custom;
+  return Number.isInteger(value) && value >= min && value <= max && (value - min) % step === 0;
 }

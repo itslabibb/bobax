@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/robuks.png">
   <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=5">
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </head>
 <body class="checkout-page">
   <a class="skip" href="#main-content">Langsung ke checkout</a>
@@ -29,7 +29,7 @@
   <main id="main-content" class="shell checkout-main">
     <p class="breadcrumb"><a href="./#products">Paket Robux</a><span aria-hidden="true">/</span> Checkout</p>
     <h1>Cek <span>pesananmu.</span></h1>
-    <p class="intro">Cocokkan avatar dan username akun tujuan sebelum lanjut ke WhatsApp.</p>
+    <p class="intro">Cocokkan avatar dan username akun tujuan sebelum membuat invoice QRIS.</p>
     <section id="missing-package" class="panel missing" hidden><h2>Paket tidak ditemukan</h2><p>Pilih paket Robux dari katalog untuk melanjutkan.</p><a class="button primary" href="./#products">Lihat Paket</a></section>
     <noscript><p>Aktifkan JavaScript untuk mengisi pesanan.</p></noscript>
     <form id="order-form" class="checkout-grid" hidden>
@@ -89,9 +89,10 @@
         <p class="stock-warning" role="status" hidden></p>
         <div class="checkout-action">
           <div class="mobile-total">Total<strong id="mobile-price"></strong></div>
-          <button type="submit" class="button primary order-button"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9.5 9 10 10 0 0 1-4.3-1L3 21l1.3-4.7A9 9 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.7"/></svg> Pesan via WhatsApp</button>
+          <button type="submit" class="button primary order-button"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15v2h2v4m4 0v-2m-1-4h1M12 3v2m0 7H7m-4 0h.5M12 20v1"/></svg> <span>Buat invoice QRIS</span></button>
         </div>
-        <p class="hint">WhatsApp akan membuka draf pesanan. Tekan Kirim untuk menghubungi admin.</p>
+        <p class="hint" id="order-hint">Bayar lewat QRIS, lalu kirim invoice dan bukti bayar ke WhatsApp admin.</p>
+        <p id="order-error" class="error" role="alert" hidden></p>
         <a class="change-package" href="./#products">Ganti Paket</a>
       </aside>
     </form>

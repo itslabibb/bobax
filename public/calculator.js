@@ -1,11 +1,6 @@
-import { store, formatAmount, formatPrice, priceFor } from './store.js?v=5';
+import { store, formatAmount, formatPrice, priceFor, validAmount } from './store.js?v=6';
 
 const presets = { budget: [25000, 50000, 100000, 150000], amount: [100, 500, 1000, 2000] };
-
-export function validAmount(value) {
-  const { min, max, step } = store.custom;
-  return Number.isInteger(value) && value >= min && value <= max && (value - min) % step === 0;
-}
 
 export function quote(value, mode, method) {
   const { min, max, step } = store.custom;

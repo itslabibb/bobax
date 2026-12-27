@@ -9,7 +9,16 @@ Etalase Bib_Bux menampilkan kalkulator budget, pilihan paket, dan estimasi stok.
 
 Nominal custom dihitung sesuai metode dengan kelipatan 100 Robux. Harga, paket, dan kontak admin bisa diubah di `public/store.js`.
 
-Pembayaran dan pengiriman dikonfirmasi lewat chat. Versi ini tidak membuat invoice, menyimpan pesanan, atau melacak status di situs.
+## Invoice dan pembayaran QRIS
+
+1. Pelanggan memeriksa akun Roblox, metode dan total, lalu memilih **Buat invoice QRIS**. Server menghitung ulang harga berdasarkan tarif toko dan membuat nomor invoice unik untuk setiap pesanan.
+2. Halaman pembayaran menampilkan QRIS statis Bib Store dari `public/assets/qris.jpg`. Pelanggan memasukkan nominal persis seperti total invoice. Situs tidak menambah kode unik ke harga. Untuk pesanan di atas [batas QRIS Rp10 juta per transaksi](https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/ritel/kanal-layanan/qris/default.aspx), checkout mengarahkan pelanggan ke admin.
+3. Waktu pembayaran 15 menit dapat diubah melalui `invoiceMinutes` di `public/store.js`. Memuat ulang tab tidak mengulang hitung mundur. Saat waktu habis, situs menyembunyikan QRIS. Kode statis yang sudah diunduh tetap bisa dipindai. Pelanggan yang sudah bayar tetap bisa mengirim bukti dengan invoice lama.
+4. Tombol **Buka WhatsApp admin** menyiapkan teks pesanan. Pelanggan harus mengirimnya dan melampirkan foto di chat yang sama. Di perangkat yang mendukung, pelanggan juga bisa membagikan foto dan teks melalui menu berbagi atau menyalin foto untuk WhatsApp Web. Foto tidak diunggah ke server toko.
+
+**Verifikasi manual.** Cocokkan referensi transaksi, nominal, waktu dan status berhasil di riwayat DANA Bisnis. Tandai transaksi yang sudah digunakan agar tidak dipakai untuk dua pesanan, terutama jika nominal sama. Invoice dan tangkapan layar saja tidak membuktikan dana masuk. Situs tidak menerima webhook, mencatat pelunasan, memesan stok atau mengurangi saldo otomatis.
+
+Invoice tersimpan di `sessionStorage` selama tab terbuka. Nomor di URL saja tidak membuka rincian di perangkat lain. Gunakan **Simpan invoice** untuk mencetak atau menyimpan PDF. Tidak ada basis data pesanan di server. Admin menerima rincian setelah pelanggan mengirim chat. Gambar QRIS asli dapat diakses publik setelah deploy.
 
 ## Jalankan lokal
 
@@ -19,7 +28,7 @@ Gunakan Node.js 20.12 atau lebih baru. Jalankan perintah ini dari folder proyek.
 node dev.mjs
 ```
 
-Buka <http://127.0.0.1:4321/>. Server lokal menyajikan folder `public` dan endpoint `/api/roblox` tanpa instalasi paket. Tekan Ctrl+C untuk berhenti. Server berkas statis saja tidak menjalankan pencarian Roblox.
+Buka <http://127.0.0.1:4321/>. Server lokal menyajikan folder `public` dan endpoint `/api/roblox` serta `/api/invoice` tanpa instalasi paket. Tekan Ctrl+C untuk berhenti. Jalankan `node --test` untuk menguji alur toko. Server berkas statis saja tidak menjalankan pencarian Roblox atau pembuatan invoice.
 
 ## Cek akun Roblox
 
@@ -51,8 +60,8 @@ Program hanya mengirim total saldo, estimasi Via Username, dan waktu cek. Data y
 
 1. Unggah isi folder proyek ke repo GitHub.
 2. Impor repo di Vercel dan pilih folder yang berisi `vercel.json` sebagai Root Directory.
-3. Gunakan preset **Other** jika diminta. Vercel menyajikan folder `public` tanpa build dan menjalankan [fungsi Node.js](https://vercel.com/docs/functions/runtimes/node-js) di folder `api`. Sertakan kedua folder saat deploy.
-4. Uji `/api/roblox?username=Roblox` dan halaman checkout setelah deploy.
+3. Gunakan preset **Other** jika diminta. Vercel menyajikan folder `public` tanpa build dan menjalankan [fungsi Node.js](https://vercel.com/docs/functions/runtimes/node-js) di folder `api`. Sertakan kedua folder beserta `package.json` dan `vercel.json` saat deploy.
+4. Uji `/api/roblox?username=Roblox`, pembuatan invoice, dan tampilan QRIS setelah deploy. Hentikan pengujian sebelum transfer atau pengiriman pesan.
 
 Font Plus Jakarta Sans disertakan dengan [lisensi OFL](public/assets/plus-jakarta-sans-license.txt).
 

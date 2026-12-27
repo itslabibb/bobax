@@ -1,6 +1,7 @@
-import { store, formatAmount, formatPrice, priceFor, whatsappLink, normalizeGamepass, orderUrl } from './store.js?v=5';
-import { setupCalculator, validAmount } from './calculator.js?v=5';
-import { setupProfile } from './profile.js?v=5';
+import { store, formatAmount, formatPrice, priceFor, whatsappLink, normalizeGamepass, orderUrl, validAmount } from './store.js?v=6';
+import { setupCalculator } from './calculator.js?v=6';
+import { createInvoice, InvoiceError } from './invoice.js?v=6';
+import { setupProfile } from './profile.js?v=6';
 
 const byId = (id) => document.getElementById(id);
 const adminUrl = whatsappLink(`Halo ${store.name}, saya ingin bertanya tentang top up Robux.`);
@@ -197,6 +198,10 @@ function setupCheckout(form) {
   const username = byId('username');
   const gamepass = byId('gamepass-input');
   const recipient = setupProfile(username);
+  const submit = form.querySelector('.order-button');
+  const submitText = submit.querySelector('span');
+  const error = byId('order-error');
+  let submitting = false;
   const method = params.get('metode');
   form.elements.method.value = method === 'gamepass' ? 'gamepass' : 'username';
   for (const [key, settings] of Object.entries(store.methods)) {
@@ -233,6 +238,11 @@ function setupCheckout(form) {
     byId('selected-method').textContent = settings.name;
     byId('selected-price').textContent = valid ? formatPrice(priceFor(amount, method)) : '—';
     byId('mobile-price').textContent = byId('selected-price').textContent;
+    const oversized = valid && priceFor(amount, method) > store.qrisMax;
+    if (!submitting) submitText.textContent = oversized ? 'Hubungi admin' : 'Buat invoice QRIS';
+    byId('order-hint').textContent = oversized
+      ? 'Batas QRIS per transaksi ' + formatPrice(store.qrisMax) + '. Kurangi jumlah atau hubungi admin sebelum membayar.'
+      : 'Bayar lewat QRIS, lalu kirim invoice dan bukti bayar ke WhatsApp admin.';
     const warning = form.querySelector('.stock-warning');
     const limit = method === 'username' ? snapshot?.transferEstimate ?? snapshot?.available : snapshot?.available;
     warning.hidden = !(valid && amount > limit);
@@ -247,8 +257,10 @@ function setupCheckout(form) {
   quantity.addEventListener('input', updateSummary);
   gamepass.addEventListener('input', () => showError(gamepass, 'gamepass-error'));
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (submitting) return;
+    error.hidden = true;
     const account = recipient();
     if (!account) return;
     const method = getMethod();
@@ -258,7 +270,7 @@ function setupCheckout(form) {
       gamepass.focus();
       return;
     }
-    window.location.assign(orderUrl({
+    const order = {
       amount: getAmount(),
       method,
       username: account.username,
@@ -266,8 +278,32 @@ function setupCheckout(form) {
       gamepass: passId,
       custom,
       notes: byId('notes').value.trim(),
-    }));
+    };
+    if (priceFor(order.amount, method) > store.qrisMax) {
+      location.assign(orderUrl(order));
+      return;
+    }
+    submitting = true;
+    submit.disabled = true;
+    form.querySelector('.checkout-form').inert = true;
+    submitText.textContent = 'Membuat invoice…';
+    try {
+      location.assign(await createInvoice(order));
+    } catch (reason) {
+      error.textContent = reason instanceof InvoiceError ? reason.message
+        : 'Invoice gagal dibuat. Periksa pesanan dan coba lagi atau hubungi admin.';
+      error.hidden = false;
+      resetSubmit();
+      error.scrollIntoView({ block: 'center' });
+    }
   });
+  function resetSubmit() {
+    submitting = false;
+    submit.disabled = false;
+    form.querySelector('.checkout-form').inert = false;
+    updateSummary();
+  }
+  window.addEventListener('pageshow', resetSubmit);
   updateSummary();
   form.hidden = false;
 }

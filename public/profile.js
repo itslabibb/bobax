@@ -96,7 +96,7 @@ export function setupProfile(input) {
       if (request !== active) return;
       unavailableFor = name;
       title.textContent = status.textContent = 'Roblox belum bisa dihubungi';
-      detail.textContent = 'Coba lagi atau konfirmasi @' + name + ' langsung dengan admin lewat WhatsApp.';
+      detail.textContent = 'Coba lagi atau konfirmasi @' + name + ' dengan admin sebelum membayar.';
       button.textContent = 'Coba lagi';
     } finally {
       clearTimeout(timeout);
